@@ -16,6 +16,18 @@ const ArrowUpRight = ({ size = 16 }) => (
   </svg>
 );
 
+const DownloadIcon = () => (
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none">
+    <path
+      d="M10 3.5v8m0 0 3-3m-3 3-3-3M4.5 13.5v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 const projects = [
   {
     number: "01",
@@ -52,7 +64,7 @@ const skillGroups = [
     skills: ["React", "Angular", "HTML5", "CSS3", "Material UI", "Bootstrap"],
   },
   {
-    title: "Languages",
+    title: "JavaScript",
     skills: ["JavaScript", "TypeScript"],
   },
   {
@@ -64,8 +76,12 @@ const skillGroups = [
     skills: ["Node.js", ".NET", "MongoDB", "MySQL"],
   },
   {
-    title: "Quality & tools",
-    skills: ["Jest", "Git", "GitHub", "Azure Repos", "Copilot", "Cursor"],
+    title: "Testing & delivery",
+    skills: ["Jest", "Git", "GitHub", "Azure Repos"],
+  },
+  {
+    title: "AI-assisted tools",
+    skills: ["GitHub Copilot", "Cursor AI"],
   },
 ];
 
@@ -88,9 +104,17 @@ function App() {
         </a>
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
-          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
           <a href="#contact" className="nav-contact">
-            Let’s talk <ArrowUpRight size={14} />
+            Contact <ArrowUpRight size={14} />
+          </a>
+          <a
+            className="nav-resume"
+            href="./riza-mohammed-c-resume.pdf"
+            download
+          >
+            Resume <DownloadIcon />
           </a>
         </nav>
       </header>
@@ -100,26 +124,36 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow">
               <span className="availability-dot" />
-              FRONTEND DEVELOPER <span className="eyebrow-divider">/</span>{" "}
-              TRIVANDRUM, INDIA
+              REACT FRONTEND DEVELOPER <span className="eyebrow-divider">/</span>{" "}
+              INFOSYS
             </p>
             <h1>
-              Thoughtful
+              React
               <br />
-              interfaces.
+              interfaces
               <br />
-              <span>Reliable</span> impact.
+              <span>that scale.</span>
             </h1>
             <p className="hero-intro">
-              I’m Riza — a React developer who turns complex product needs into
-              responsive, dependable web experiences.
+              Senior Systems Engineer at Infosys with 4+ years building
+              responsive, API-driven web applications. I create reusable React
+              interfaces that make complex workflows feel clear and intuitive.
             </p>
+            <div className="hero-skill-list" aria-label="Core frontend skills">
+              {["React", "JavaScript", "TypeScript", "Redux", "Material UI"].map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </div>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">
-                Explore my work <ArrowUpRight />
+              <a
+                className="button button-primary"
+                href="./riza-mohammed-c-resume.pdf"
+                download
+              >
+                Download resume <DownloadIcon />
               </a>
-              <a className="text-link" href="mailto:rizacherussola@gmail.com">
-                Get in touch <ArrowUpRight size={15} />
+              <a className="text-link" href="#work">
+                View projects <ArrowUpRight size={15} />
               </a>
             </div>
           </div>
@@ -136,46 +170,39 @@ function App() {
                   <i />
                   <i />
                 </span>
-                <span className="mono">RXO / CONNECT</span>
+                <span className="mono">REACT / FRONTEND</span>
               </div>
               <div className="art-card-content">
                 <div className="art-card-title">
                   <span className="art-icon">↗</span>
                   <span>
-                    <b>Shipment overview</b>
-                    <small>All systems operational</small>
+                    <b>RXO Connect</b>
+                    <small>Customer portal · Enterprise UI</small>
                   </span>
                 </div>
-                <div className="art-metric">
-                  <strong>87<span>%</span></strong>
-                  <span className="art-metric-label">TEST COVERAGE</span>
+                <div className="art-feature-list">
+                  <div><span className="feature-check">✓</span><b>Reusable React components</b></div>
+                  <div><span className="feature-check">✓</span><b>REST API integration</b></div>
+                  <div><span className="feature-check">✓</span><b>Responsive interfaces</b></div>
                 </div>
-                <div className="art-chart" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
+                <div className="art-stack">
+                  <span>React</span>
+                  <span>Redux</span>
+                  <span>TypeScript</span>
+                  <span>Jest</span>
                 </div>
                 <div className="art-card-bottom">
-                  <span>Reliability, by design</span>
-                  <span className="art-status">+65%</span>
+                  <span>Product-minded frontend engineering</span>
+                  <span className="art-status">●</span>
                 </div>
               </div>
             </div>
             <div className="art-note note-one">
-              <span className="note-symbol">✳</span>
-              <span>Built for people<br />and products</span>
+              <span className="note-symbol">R</span>
+              <span>Senior Systems Engineer<br />Infosys · Trivandrum</span>
             </div>
-            <div className="art-note note-two mono">React · UI · Quality</div>
-            <span className="art-index mono">FIG. 01 — A BETTER EXPERIENCE</span>
+            <div className="art-note note-two mono">Components · APIs · UX</div>
+            <span className="art-index mono">FRONTEND ENGINEERING / 01</span>
           </div>
 
           <div className="hero-bottom">
@@ -187,20 +214,51 @@ function App() {
 
         <section className="proof-strip" aria-label="Career highlights">
           <div className="proof-inner">
-            <div><strong>4+</strong><span>years building for the web</span></div>
-            <div><strong>87%</strong><span>unit test coverage achieved</span></div>
-            <div><strong>2×</strong><span>Infosys Insta Award recipient</span></div>
-            <div><strong>React</strong><span>my everyday toolkit</span></div>
+            <div><strong>4+ years</strong><span>frontend development</span></div>
+            <div><strong>Infosys</strong><span>Senior Systems Engineer</span></div>
+            <div><strong>React</strong><span>primary frontend focus</span></div>
+            <div><strong>REST APIs</strong><span>enterprise integration</span></div>
+          </div>
+        </section>
+
+        <section className="skills-section section-shell" id="skills">
+          <SectionLabel number="01">FRONTEND TOOLKIT</SectionLabel>
+          <div className="skills-heading">
+            <h2>Core skills for<br /><em>product teams.</em></h2>
+            <p>
+              Practical frontend experience across UI development, application
+              state, API integration, testing, and delivery.
+            </p>
+          </div>
+          <div className="skills-grid">
+            {skillGroups.map((group, index) => (
+              <div className="skill-group" key={group.title}>
+                <span className="mono skill-index">0{index + 1}</span>
+                <h3>{group.title}</h3>
+                <div className="skill-items">
+                  {group.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="education-row">
+            <span className="mono">EDUCATION</span>
+            <p><b>B.Tech, Civil Engineering</b> · Government Engineering College, Thrissur</p>
+            <span className="mono education-grade">2018 — 2022 · CGPA 9.31</span>
+          </div>
+          <div className="languages-row">
+            <span className="mono">LANGUAGES</span>
+            <p>English <span>·</span> Malayalam <span>·</span> Hindi</p>
           </div>
         </section>
 
         <section className="work-section section-shell" id="work">
-          <SectionLabel number="01">SELECTED WORK</SectionLabel>
+          <SectionLabel number="02">SELECTED WORK</SectionLabel>
           <div className="section-heading-row">
-            <h2>Building things<br />that work <em>beautifully.</em></h2>
+            <h2>Frontend work<br />with <em>real-world impact.</em></h2>
             <p>
-              Product-minded frontend development, from API-driven enterprise
-              tools to responsive applications.
+              React applications, reusable components, and API-powered
+              experiences for logistics and marketplace products.
             </p>
           </div>
 
@@ -269,73 +327,61 @@ function App() {
           </p>
         </section>
 
-        <section className="about-section" id="about">
+        <section className="about-section" id="experience">
           <div className="section-shell about-layout">
             <div className="about-main">
-              <SectionLabel number="02">A LITTLE ABOUT ME</SectionLabel>
-              <h2>Engineering mindset.<br /><em>Human-first</em> interfaces.</h2>
+              <SectionLabel number="03">CURRENT ROLE & EXPERIENCE</SectionLabel>
+              <h2>Growing products<br />at <em>Infosys.</em></h2>
               <p className="about-intro">
-                My path into software started with a civil engineering degree
-                and a love of solving practical problems. Today, I build
-                frontend experiences that are useful, accessible, and made to
-                last.
+                Senior Systems Engineer · React UI Developer
+                <br />
+                Infosys, Trivandrum · August 2022 — Present
               </p>
               <p className="about-body">
-                At Infosys, I work on the RXO Connect customer portal — building
-                reusable React modules, integrating REST APIs, and partnering
-                with backend, QA, and product teams. I care about the details
-                that make an application feel dependable, from a clear loading
-                state to a well-tested edge case.
+                I develop and maintain frontend modules for the RXO Connect
+                customer portal, build reusable UI components, and connect
+                product experiences to REST APIs. I work closely with backend,
+                QA, and product teams in an Agile environment, and have also
+                completed and documented messaging migration activities using
+                .NET.
               </p>
+              <div className="role-highlights">
+                <span>Reusable React modules</span>
+                <span>REST API integration</span>
+                <span>Responsive customer portal</span>
+              </div>
               <div className="award-note">
                 <span className="award-star">✳</span>
-                <span><b>Recognized twice</b> with an Infosys On-the-spot Insta
-                  Award for project contributions and migration documentation.</span>
+                <span>
+                  <b>Additional impact:</b> improved Jest unit-test coverage
+                  from 22% to 87%. Recognized twice with an Infosys On-the-spot
+                  Insta Award.
+                </span>
               </div>
             </div>
             <div className="experience-panel">
-              <span className="panel-kicker mono">EXPERIENCE</span>
+              <span className="panel-kicker mono">CURRENT POSITION</span>
               <div className="timeline-item">
                 <span className="timeline-dot" />
                 <div>
-                  <span className="mono timeline-date">AUG 2022 — PRESENT</span>
-                  <h3>Senior Systems Engineer</h3>
-                  <p>Infosys · Trivandrum</p>
-                  <span className="role-label">React UI Developer</span>
+                  <span className="mono timeline-date">AUGUST 2022 — PRESENT</span>
+                  <h3>Infosys</h3>
+                  <p>Trivandrum, India</p>
+                  <span className="role-label">Senior Systems Engineer</span>
+                  <span className="role-sub-label">React UI Developer</span>
                 </div>
               </div>
-              <div className="experience-metric">
-                <span className="metric-before">22%</span>
-                <span className="metric-arrow">→</span>
-                <span className="metric-after">87%</span>
-                <span className="metric-caption">UNIT TEST COVERAGE<br />IMPROVED WITH JEST</span>
+              <div className="experience-focus">
+                <span className="mono">FOCUS AREAS</span>
+                <div>
+                  <span>React UI development</span>
+                  <span>Reusable components</span>
+                  <span>API integration</span>
+                  <span>Jest testing</span>
+                </div>
               </div>
-              <div className="panel-foot mono">CONSISTENCY IS A FEATURE.</div>
+              <div className="panel-foot mono">PRODUCT · ENGINEERING · QUALITY</div>
             </div>
-          </div>
-        </section>
-
-        <section className="skills-section section-shell">
-          <SectionLabel number="03">THE TOOLKIT</SectionLabel>
-          <div className="skills-heading">
-            <h2>Good work starts<br />with <em>good tools.</em></h2>
-            <p>From component architecture to the last pixel and test.</p>
-          </div>
-          <div className="skills-grid">
-            {skillGroups.map((group, index) => (
-              <div className="skill-group" key={group.title}>
-                <span className="mono skill-index">0{index + 1}</span>
-                <h3>{group.title}</h3>
-                <div className="skill-items">
-                  {group.skills.map((skill) => <span key={skill}>{skill}</span>)}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="education-row">
-            <span className="mono">EDUCATION</span>
-            <p><b>B.Tech, Civil Engineering</b> · Government Engineering College, Thrissur</p>
-            <span className="mono education-grade">2018 — 2022 · CGPA 9.31</span>
           </div>
         </section>
 
@@ -347,6 +393,9 @@ function App() {
             <a className="contact-email" href="mailto:rizacherussola@gmail.com">
               rizacherussola@gmail.com <ArrowUpRight size={22} />
             </a>
+            <a className="contact-phone" href="tel:+919562243951">
+              +91 9562243951 <ArrowUpRight size={18} />
+            </a>
             <div className="contact-links">
               <a href="https://www.linkedin.com/in/riza-mohammed-c-a7724224a" target="_blank" rel="noreferrer">
                 LinkedIn <ArrowUpRight size={15} />
@@ -354,8 +403,11 @@ function App() {
               <a href="mailto:rizacherussola@gmail.com">
                 Email <ArrowUpRight size={15} />
               </a>
+              <a href="./riza-mohammed-c-resume.pdf" download>
+                Download resume <DownloadIcon />
+              </a>
             </div>
-            <p className="contact-location mono">BASED IN TRIVANDRUM, INDIA · OPEN TO GOOD CONVERSATIONS</p>
+            <p className="contact-location mono">TRIVANDRUM, INDIA · REACT FRONTEND DEVELOPER</p>
           </div>
         </section>
       </main>

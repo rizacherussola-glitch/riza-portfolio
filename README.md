@@ -1,6 +1,7 @@
 # Riza Mohammed C. — Portfolio
 
 A responsive React portfolio for Riza Mohammed C., built with Vite and deployed to GitHub Pages.
+The downloadable resume PDF is in `public/riza-mohammed-c-resume.pdf`.
 
 ## Run locally
 
